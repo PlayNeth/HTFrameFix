@@ -17,6 +17,7 @@ The game runs at a fixed 30 ticks a second and only draws a frame after each tic
 - [Troubleshooting](#troubleshooting)
 - [Building from source](#building-from-source)
 - [How it works](#how-it-works)
+- [How HTFrameFix is made](#how-htframefix-is-made)
 - [License](#license)
 
 ---
@@ -179,6 +180,10 @@ The comment at the top of `HTFrameFix.cpp` has the full version. In short:
 - **Arcade sound:** sound effects are opened by name from `Hydro.fsd`; when one opens, the mod looks up where it sits in the archive and, if the pack has a replacement, hands the game that one (16-bit, 31250 Hz) instead. The game's sound buffers only allowed 11025 or 22050 Hz, so that limit is lifted, and the frequency the game sets for pitch changes is scaled to the new rate. Music streams through a 2-second buffer, refilled a second at a time; the mod makes that buffer 31250 Hz and refills it itself, from the arcade loop or, for the tracks without one, from the game's own decoder, resampled.
 - **Arcade settings:** the operator settings sit where the arcade had them (the PC loads them from `Hydro.cfg`); once they're loaded, the mod writes the ini's difficulties into them. The arcade tracks are the PC track table's file names pointed at the unused `HETXTR2` and `HFTXTR3`.
 - **Making the extra draws safe:** the draw marks scene nodes, objects and caches with the tick counter so nothing is drawn twice; those reads use the mod's own stamp, so each extra frame draws the whole scene again. The few areas of memory the race draw changes as it draws (the sky, the fog distances and a sound counter) are saved before and after the tick's draw and restored around every extra frame, so the game still sees exactly one draw per tick. Extra frames are only drawn after a tick the mod drew itself; the pause and options screens draw as the original does.
+
+## How HTFrameFix is made
+
+HTFrameFix is built with AI assistance for reverse engineering the game's executable and writing a good part of the code. I direct the changes, review them and test them in the actual game on Windows and Wine, with EXE checks, logging and crash diagnostics.
 
 ## License
 
